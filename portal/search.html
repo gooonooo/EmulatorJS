@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search retro gaming systems and games on RetroPlay.">
+  <title>Search Games - RetroPlay</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">🎮 RetroPlay</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="search.html">Search Games</a>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <p class="eyebrow">GAME LIBRARY</p>
+    <h1>Find your next game</h1>
+
+    <input
+      id="search-input"
+      class="search-input"
+      type="search"
+      placeholder="Search games or systems..."
+      aria-label="Search games"
+    >
+
+    <div class="filter-row">
+      <button class="filter active" data-system="all">All</button>
+      <button class="filter" data-system="nes">NES</button>
+      <button class="filter" data-system="snes">SNES</button>
+      <button class="filter" data-system="gba">GBA</button>
+      <button class="filter" data-system="gb">GB</button>
+      <button class="filter" data-system="n64">N64</button>
+      <button class="filter" data-system="psx">PS1</button>
+    </div>
+
+    <div id="search-games" class="game-grid"></div>
+    <p id="no-results" class="empty-message" hidden>No matching games found.</p>
+  </main>
+
+  <footer class="footer">
+    <p>RetroPlay · Only use ROMs you have permission to use.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
