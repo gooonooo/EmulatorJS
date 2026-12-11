@@ -2,71 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Play Game - RetroPlay</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Redirecting to Game Player</title>
+  <script>
+    window.location.replace("../play.html" + window.location.search);
+  </script>
 </head>
 <body>
-  <header class="header">
-    <a class="logo" href="index.html">🎮 RetroPlay</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="search.html">Games</a>
-    </nav>
-  </header>
-
-  <main class="container page-content">
-    <a href="search.html" class="text-link">← Back to games</a>
-
-    <section class="player-info">
-      <p class="eyebrow">EMULATOR PLAYER</p>
-      <h1 id="game-title">Retro Game Player</h1>
-      <p>Choose your system and load a compatible ROM file.</p>
-    </section>
-
-    <section class="upload-panel">
-      <label for="system-select">Gaming system</label>
-      <select id="system-select" class="search-input">
-        <option value="nes">NES</option>
-        <option value="snes">SNES</option>
-        <option value="gb">Game Boy</option>
-        <option value="gba">Game Boy Advance</option>
-        <option value="n64">Nintendo 64</option>
-        <option value="nds">Nintendo DS</option>
-        <option value="psx">PlayStation 1</option>
-      </select>
-
-      <label for="rom-file">Choose your ROM file</label>
-      <input id="rom-file" class="file-input" type="file">
-
-      <button id="load-game" class="button" type="button">
-        Load Game
-      </button>
-
-      <p id="player-message" class="message">
-        Select a compatible ROM file to start.
-      </p>
-    </section>
-
-    <section class="emulator-panel">
-      <div id="game">
-        <div class="player-placeholder">
-          <span>🎮</span>
-          <p>Your emulator will appear here.</p>
-        </div>
-      </div>
-    </section>
-
-    <p class="small-note">
-      Some systems may require BIOS files. Game compatibility and performance
-      depend on your device and the ROM format.
-    </p>
-  </main>
-
-  <footer class="footer">
-    <p>RetroPlay · EmulatorJS</p>
-  </footer>
-
-  <script src="game.js"></script>
+  <p>Redirecting to <a href="../play.html">Game Player</a>...</p>
 </body>
 </html>

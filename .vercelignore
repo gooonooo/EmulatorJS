@@ -1,0 +1,17 @@
+node_modules
+.git
+.github
+.devcontainer
+.vscode
+dist
+jsdoc
+roms/_meta
+.data
+server.js
+worker.js
+wrangler.toml
+.assetsignore
+serve.py
+build.js
+update.js
+scripts

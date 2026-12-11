@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Upload ROM files into storage for Dennis & Elvis Arcade.">
+  <title>Upload ROM - Dennis &amp; Elvis Arcade</title>
+  <link rel="icon" href="docs/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/vnd.microsoft.icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Dennis &amp; Elvis Arcade</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="library.html">Game Library</a>
+        <a class="nav-link active" href="upload.html">Upload ROM</a>
+      </nav>
+      <a class="header-cta" href="library.html">Browse Games</a>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <div class="page-header">
+      <p class="section-kicker">Library Manager</p>
+      <h1>Upload ROM to Storage</h1>
+      <p class="page-subtitle">Add games to shared storage so Dennis and Elvis can pick and play them anytime.</p>
+    </div>
+
+    <section id="claim-panel" class="panel" hidden>
+      <h2>Set Your Upload Passcode</h2>
+      <p class="panel-desc">Create an admin passcode once so only you can upload or remove ROMs from the shared library.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="claim-passcode">New upload passcode (4+ characters)</label>
+          <input id="claim-passcode" class="input" type="password" placeholder="Enter a passcode">
+        </div>
+        <div class="field" style="justify-content: flex-end;">
+          <button id="claim-button" class="button" type="button">Save Passcode</button>
+        </div>
+      </div>
+      <p id="claim-status" class="status-banner"></p>
+    </section>
+
+    <section id="upload-panel" class="panel">
+      <h2>Add a New Game</h2>
+      <p class="panel-desc">Supports .nes, .sfc, .smc, .gb, .gbc, .gba, .n64, .z64, .nds, .md, .chd, .bin, .pbp, .iso, and .zip (up to 1 GB — 200+ MB PS1 &amp; NDS ROMs supported).</p>
+
+      <div id="rom-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select a ROM file to upload">
+        <strong>Choose a ROM file</strong>
+        <p id="selected-file-name">Drag and drop a ROM file or click to browse</p>
+        <input id="rom-file" class="file-input-hidden" type="file">
+      </div>
+
+      <div class="form-grid" style="margin-top: 18px;">
+        <div class="field">
+          <label for="rom-title">Game title</label>
+          <input id="rom-title" class="input" type="text" placeholder="e.g. Super Mario Kart">
+        </div>
+
+        <div class="field">
+          <label for="rom-system">Console</label>
+          <select id="rom-system" class="select">
+            <option value="nes">NES</option>
+            <option value="snes">SNES</option>
+            <option value="gb">Game Boy</option>
+            <option value="gba">Game Boy Advance</option>
+            <option value="n64">Nintendo 64</option>
+            <option value="nds">Nintendo DS</option>
+            <option value="psx">PlayStation 1</option>
+            <option value="segaMD">Sega Genesis</option>
+            <option value="arcade">Arcade</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rom-genre">Genre</label>
+          <input id="rom-genre" class="input" type="text" placeholder="Platformer, Racing, RPG..." value="Arcade">
+        </div>
+
+        <div class="field">
+          <label for="upload-passcode">Upload passcode</label>
+          <input id="upload-passcode" class="input" type="password" placeholder="Enter your upload passcode">
+        </div>
+
+        <div class="field full">
+          <button id="upload-button" class="button" type="button">Save Game to Storage</button>
+        </div>
+      </div>
+
+      <div id="upload-progress" class="upload-progress" hidden>
+        <div id="upload-progress-bar" class="upload-progress-bar"></div>
+      </div>
+      <p id="upload-status" class="status-banner"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Games Currently in Storage</h2>
+      <p id="storage-note" class="panel-desc">Checking storage status...</p>
+      <div id="storage-list" class="storage-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Dennis &amp; Elvis Arcade · Powered by EmulatorJS</p>
+  </footer>
+
+  <script src="upload.js"></script>
+</body>
+</html>

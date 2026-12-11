@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse and search every game in the Dennis & Elvis Arcade library.">
+  <title>Game Library - Dennis &amp; Elvis Arcade</title>
+  <link rel="icon" href="docs/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/vnd.microsoft.icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Dennis &amp; Elvis Arcade</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="library.html">Game Library</a>
+        <a class="nav-link" href="upload.html">Upload ROM</a>
+      </nav>
+      <a class="header-cta" href="upload.html">Add Game</a>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <div class="page-header">
+      <p class="section-kicker">All Storage &amp; Cloud Games</p>
+      <h1>Game Library</h1>
+      <p class="page-subtitle">Pick any game below to start playing immediately.</p>
+    </div>
+
+    <div class="library-toolbar">
+      <div class="library-search-row">
+        <input
+          id="search-input"
+          class="input"
+          type="search"
+          placeholder="Search by game title, console, or genre..."
+          aria-label="Search games"
+        >
+        <span id="library-count" class="library-count">Loading games...</span>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter by system">
+        <button class="filter active" type="button" data-system="all">All</button>
+        <button class="filter" type="button" data-system="nes">NES</button>
+        <button class="filter" type="button" data-system="snes">SNES</button>
+        <button class="filter" type="button" data-system="gba">GBA</button>
+        <button class="filter" type="button" data-system="gb">GB</button>
+        <button class="filter" type="button" data-system="n64">N64</button>
+        <button class="filter" type="button" data-system="nds">NDS</button>
+        <button class="filter" type="button" data-system="psx">PS1</button>
+        <button class="filter" type="button" data-system="segaMD">Genesis</button>
+      </div>
+    </div>
+
+    <div id="library-games" class="game-grid"></div>
+
+    <div id="no-results" class="empty-state" hidden>
+      <p>No matching games found in the library.</p>
+      <a class="button" href="upload.html">Upload a ROM</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Dennis &amp; Elvis Arcade · Powered by EmulatorJS</p>
+  </footer>
+
+  <script src="games.js"></script>
+  <script src="arcade.js"></script>
+</body>
+</html>

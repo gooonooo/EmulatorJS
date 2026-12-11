@@ -14,15 +14,19 @@
         "url": "https://github.com/EmulatorJS/EmulatorJS/issues"
     },
     "scripts": {
-        "start": "http-server",
+        "dev": "node server.js",
+        "start": "node server.js",
         "minify": "node minify/minify.js",
-        "build": "node build.js",
+        "build": "node minify/minify.js && node scripts/generate-manifest.js",
+        "build:archive": "node build.js",
+        "lint": "eslint .",
         "update": "node update.js",
         "docs": "jsdoc data/src/*.js -d jsdoc"
     },
     "dependencies": {
         "@node-minify/clean-css": "^10.4.0",
         "@node-minify/core": "^10.4.0",
+        "express": "^5.3.0",
         "http-server": "^14.1.1",
         "node-7z": "^3.0.0"
     },

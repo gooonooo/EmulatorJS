@@ -1,68 +1,77 @@
-const games = [
-  {
-    id: "nes-demo",
-    name: "NES Homebrew Demo",
-    system: "nes",
-    label: "NES",
-    icon: "🕹️"
-  },
-  {
-    id: "snes-demo",
-    name: "SNES Homebrew Demo",
-    system: "snes",
-    label: "SNES",
-    icon: "🎮"
-  },
-  {
-    id: "gba-demo",
-    name: "GBA Homebrew Demo",
-    system: "gba",
-    label: "GBA",
-    icon: "👾"
-  },
-  {
-    id: "gb-demo",
-    name: "Game Boy Homebrew Demo",
-    system: "gb",
-    label: "Game Boy",
-    icon: "🎯"
-  },
-  {
-    id: "n64-demo",
-    name: "N64 Homebrew Demo",
-    system: "n64",
-    label: "N64",
-    icon: "⭐"
-  },
-  {
-    id: "psx-demo",
-    name: "PlayStation Homebrew Demo",
-    system: "psx",
-    label: "PS1",
-    icon: "💿"
-  }
-];
+const SYSTEM_META = {
+  nes: { label: "NES", icon: "🕹️" },
+  snes: { label: "SNES", icon: "🎮" },
+  gba: { label: "Game Boy Advance", icon: "👾" },
+  gb: { label: "Game Boy", icon: "🎯" },
+  n64: { label: "Nintendo 64", icon: "⭐" },
+  nds: { label: "Nintendo DS", icon: "📱" },
+  psx: { label: "PlayStation", icon: "💿" },
+  segaMD: { label: "Sega Genesis", icon: "⚡" },
+  arcade: { label: "Arcade", icon: "🕹️" }
+};
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function getCatalog() {
+  const list = Array.isArray(window.GAMES) ? window.GAMES : [];
+  return list.map(game => {
+    const meta = SYSTEM_META[game.system] || { label: game.system?.toUpperCase() || "ROM", icon: "🎮" };
+    return {
+      id: game.id,
+      title: game.title || game.name || "Untitled Game",
+      system: game.system || "nes",
+      console: game.console || game.label || meta.label,
+      genre: game.genre || "Classic",
+      icon: game.icon || meta.icon,
+      cover: game.cover || "",
+      romUrl: game.romUrl || "",
+      featured: Boolean(game.featured)
+    };
+  });
+}
 
 function createGameCard(game) {
+  const art = game.cover
+    ? `<img src="${escapeHtml(game.cover)}" alt="${escapeHtml(game.title)}" class="game-cover">`
+    : escapeHtml(game.icon);
+  const href = `game.html?id=${encodeURIComponent(game.id)}&system=${encodeURIComponent(game.system)}`;
+  const actionLabel = game.romUrl ? "Play Now" : "Open Player";
+
   return `
     <article class="game-card">
-      <div class="game-art">${game.icon}</div>
-      <h3>${game.name}</h3>
-      <p>${game.label} · Homebrew category</p>
-      <a class="button" href="game.html?id=${game.id}&system=${game.system}">
-        Open Player
+      <div class="game-art">${art}</div>
+      <h3>${escapeHtml(game.title)}</h3>
+      <p>${escapeHtml(game.console)} · ${escapeHtml(game.genre)}</p>
+      <a class="button" href="${href}">
+        ${actionLabel}
       </a>
     </article>
   `;
 }
 
+const catalog = getCatalog();
+
 const homeContainer = document.getElementById("home-games");
 
 if (homeContainer) {
-  homeContainer.innerHTML = games
-    .slice(0, 6)
-    .map(createGameCard)
-    .join("");
+  const featured = catalog.filter(g => g.featured);
+  const displayGames = featured.length > 0 ? featured : catalog;
+
+  if (displayGames.length === 0) {
+    homeContainer.innerHTML = `<p class="empty-message">No games configured in games.js yet.</p>`;
+  } else {
+    homeContainer.innerHTML = displayGames
+      .slice(0, 12)
+      .map(createGameCard)
+      .join("");
+  }
 }
 
 const searchContainer = document.getElementById("search-games");
@@ -75,12 +84,15 @@ if (searchContainer) {
     new URLSearchParams(window.location.search).get("system") || "all";
 
   function renderGames() {
-    const keyword = searchInput.value.toLowerCase().trim();
+    const keyword = (searchInput?.value || "").toLowerCase().trim();
 
-    const filtered = games.filter(game => {
+    const filtered = catalog.filter(game => {
       const matchesSearch =
-        game.name.toLowerCase().includes(keyword) ||
-        game.label.toLowerCase().includes(keyword);
+        !keyword ||
+        game.title.toLowerCase().includes(keyword) ||
+        game.console.toLowerCase().includes(keyword) ||
+        game.genre.toLowerCase().includes(keyword) ||
+        game.system.toLowerCase().includes(keyword);
 
       const matchesSystem =
         selectedSystem === "all" ||
@@ -93,7 +105,9 @@ if (searchContainer) {
       .map(createGameCard)
       .join("");
 
-    noResults.hidden = filtered.length !== 0;
+    if (noResults) {
+      noResults.hidden = filtered.length !== 0;
+    }
 
     filterButtons.forEach(button => {
       button.classList.toggle(
@@ -103,7 +117,9 @@ if (searchContainer) {
     });
   }
 
-  searchInput.addEventListener("input", renderGames);
+  if (searchInput) {
+    searchInput.addEventListener("input", renderGames);
+  }
 
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {

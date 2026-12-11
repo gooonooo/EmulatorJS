@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play Game - Dennis &amp; Elvis Arcade</title>
+  <link rel="icon" href="docs/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/vnd.microsoft.icon">
+  <link rel="preconnect" href="https://cdn.emulatorjs.org" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.emulatorjs.org">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Dennis &amp; Elvis Arcade</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="library.html">Game Library</a>
+        <a class="nav-link" href="upload.html">Upload ROM</a>
+      </nav>
+      <a class="header-cta" href="library.html">All Games</a>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <a href="library.html" class="text-link">← Back to Game Library</a>
+
+    <div class="page-header" style="margin-top: 14px;">
+      <p class="section-kicker">Game Player</p>
+      <h1 id="game-title">Select a Game</h1>
+      <p id="game-subtitle" class="page-subtitle">Play directly from the library or load a local ROM file below.</p>
+    </div>
+
+    <section class="player-shell">
+      <div id="game">
+        <div class="player-placeholder">
+          <span aria-hidden="true">🎮</span>
+          <p>Pick a game from the Game Library or load a ROM below to start playing.</p>
+        </div>
+      </div>
+    </section>
+
+    <p id="player-message" class="status-banner">Ready to load a game.</p>
+    <p class="page-subtitle" style="font-size: 13px;">
+      Playing on Android or mobile? Tap the Fullscreen button inside the game screen and rotate sideways for bigger touch controls, or pair a Bluetooth controller.
+    </p>
+
+    <section class="panel">
+      <h2>Play a Local ROM or Custom URL</h2>
+      <p class="panel-desc">Want to test a file on your device without saving it to shared storage? Load it here.</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="system-select">Console</label>
+          <select id="system-select" class="select">
+            <option value="nes">NES</option>
+            <option value="snes">SNES</option>
+            <option value="gb">Game Boy</option>
+            <option value="gba">Game Boy Advance</option>
+            <option value="n64">Nintendo 64</option>
+            <option value="nds">Nintendo DS</option>
+            <option value="psx">PlayStation 1</option>
+            <option value="segaMD">Sega Genesis</option>
+            <option value="arcade">Arcade</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rom-file">Local ROM file</label>
+          <input id="rom-file" class="input" type="file">
+        </div>
+
+        <div class="field full">
+          <label for="rom-url">ROM URL (optional)</label>
+          <div class="url-row">
+            <input
+              id="rom-url"
+              class="input"
+              type="url"
+              placeholder="https://.../game.gba or /roms/game.nes"
+            >
+            <button id="load-url" class="button" type="button">Load URL</button>
+          </div>
+        </div>
+
+        <div class="field full">
+          <button id="load-game" class="button button-secondary" type="button">Play Local File</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Dennis &amp; Elvis Arcade · Powered by EmulatorJS</p>
+  </footer>
+
+  <script src="games.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
