@@ -3,6 +3,8 @@ node_modules
 .github
 .devcontainer
 .vscode
+.wrangler
+public/assets/aistudio
 dist
 jsdoc
 roms/_meta

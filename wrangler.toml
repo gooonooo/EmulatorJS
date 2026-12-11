@@ -1,4 +1,4 @@
-name = "dennis-elvis-arcade"
+name = "emulatorjs"
 main = "worker.js"
 compatibility_date = "2025-01-01"
 
@@ -7,14 +7,13 @@ directory = "."
 binding = "ASSETS"
 
 # Backblaze B2 (10 GB free, no credit card, unlimited bandwidth via Cloudflare):
-# 1. Create a bucket in Backblaze B2 (Private or Public).
-# 2. Set non-secret bucket info below, or via wrangler secret:
-# [vars]
-# S3_ENDPOINT = "https://s3.us-west-004.backblazeb2.com"
-# S3_BUCKET = "dennis-elvis-roms"
-# S3_REGION = "us-west-004"
-#
-# 3. Set secrets securely with Wrangler:
+[vars]
+S3_ENDPOINT = "https://s3.us-west-004.backblazeb2.com"
+S3_BUCKET = "dennis-elvis-roms"
+S3_REGION = "us-west-004"
+
+# Set secrets securely in Cloudflare Dashboard (Settings -> Variables and Secrets -> Secret)
+# or with Wrangler CLI:
 # npx wrangler secret put ADMIN_PASSCODE
 # npx wrangler secret put S3_ACCESS_KEY_ID
 # npx wrangler secret put S3_SECRET_ACCESS_KEY
