@@ -11,6 +11,7 @@ import {
   buildStorageGameEntry,
   getExtension,
   inferSystemFromFilename,
+  normalizeStorageKey,
   sanitizeRomFilename
 } from "./lib/rom-catalog.js";
 import {
@@ -485,19 +486,19 @@ app.delete("/api/roms/:key", async (req, res) => {
       return res.status(401).json({ error: "Incorrect upload passcode." });
     }
 
-    const safeName = sanitizeRomFilename(req.params.key);
-    if (!safeName) {
+    const safeKey = normalizeStorageKey(req.params.key);
+    if (!safeKey) {
       return res.status(400).json({ error: "Invalid ROM key." });
     }
 
     const s3 = getS3();
     if (s3) {
-      await s3Fetch(s3, { method: "DELETE", key: safeName });
-      await s3Fetch(s3, { method: "DELETE", key: `_meta/${safeName}.json` }).catch(() => {});
-      return res.json({ deleted: true, key: safeName });
+      await s3Fetch(s3, { method: "DELETE", key: safeKey });
+      await s3Fetch(s3, { method: "DELETE", key: `_meta/${safeKey}.json` }).catch(() => {});
+      return res.json({ deleted: true, key: safeKey });
     }
 
-    const target = resolveInside(ROMS_DIR, safeName);
+    const target = resolveInside(ROMS_DIR, safeKey);
     if (!target) {
       return res.status(400).json({ error: "Invalid ROM key." });
     }
@@ -517,8 +518,8 @@ app.delete("/api/roms/:key", async (req, res) => {
 });
 
 app.get("/roms/:key", async (req, res) => {
-  const safeName = sanitizeRomFilename(req.params.key);
-  if (!safeName) {
+  const safeKey = normalizeStorageKey(req.params.key);
+  if (!safeKey) {
     return res.status(400).send("Invalid ROM filename");
   }
 
@@ -528,7 +529,7 @@ app.get("/roms/:key", async (req, res) => {
       const rangeHeader = req.get("range");
       const s3Res = await s3Fetch(s3, {
         method: "GET",
-        key: safeName,
+        key: safeKey,
         headers: rangeHeader ? { range: rangeHeader } : {}
       });
       if (s3Res.status === 404) {
@@ -551,7 +552,7 @@ app.get("/roms/:key", async (req, res) => {
     }
   }
 
-  const target = resolveInside(ROMS_DIR, safeName);
+  const target = resolveInside(ROMS_DIR, safeKey);
   if (!target) {
     return res.status(400).send("Invalid ROM filename");
   }

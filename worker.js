@@ -6,6 +6,7 @@ import {
   buildStorageGameEntry,
   getExtension,
   inferSystemFromFilename,
+  normalizeStorageKey,
   sanitizeRomFilename
 } from "./lib/rom-catalog.js";
 import {
@@ -574,7 +575,7 @@ export default {
       }
 
       const rawKey = decodeURIComponent(pathname.slice("/api/roms/".length));
-      const safeName = sanitizeRomFilename(rawKey);
+      const safeName = normalizeStorageKey(rawKey);
       if (!safeName) {
         return jsonResponse({ error: "Invalid ROM key." }, 400);
       }
@@ -591,7 +592,7 @@ export default {
     // 5. Stream ROMs from S3 (Backblaze B2) or R2 with HTTP Range support (200+ MB safe!)
     if (pathname.startsWith("/roms/") && (backend.type === "s3" || backend.type === "r2")) {
       const rawKey = decodeURIComponent(pathname.slice("/roms/".length));
-      const safeName = sanitizeRomFilename(rawKey);
+      const safeName = normalizeStorageKey(rawKey);
       if (!safeName) {
         return new Response("Invalid ROM key", { status: 400 });
       }
