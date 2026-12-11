@@ -7,6 +7,17 @@ const message = document.getElementById("player-message");
 const gameTitle = document.getElementById("game-title");
 const gameSubtitle = document.getElementById("game-subtitle");
 const gameContainer = document.getElementById("game");
+const fullscreenButton = document.getElementById("fullscreen-button");
+const touchControlsButton = document.getElementById("touch-controls-button");
+
+const isTouchDevice = (() => {
+  if (typeof window === "undefined") return false;
+  const uaMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent || "");
+  const coarsePointer = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  const maxTouch = (navigator.maxTouchPoints || 0) > 0;
+  return Boolean(uaMobile || coarsePointer || maxTouch);
+})();
+let virtualGamepadVisible = isTouchDevice;
 
 const params = new URLSearchParams(window.location.search);
 const gameId = params.get("id");
@@ -169,7 +180,8 @@ function launchEmulator({ rom, system, name, biosUrl = "" }) {
     window.EJS_biosUrl = biosUrl;
   }
   window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-  window.EJS_startOnLoaded = true;
+  window.EJS_startOnLoaded = !isTouchDevice;
+  window.EJS_fullscreenOnLoaded = isTouchDevice;
   window.EJS_volume = 0.6;
   window.EJS_askBeforeExit = false;
   window.EJS_color = "#f5b942";
@@ -178,12 +190,40 @@ function launchEmulator({ rom, system, name, biosUrl = "" }) {
     cacheMaxSizeMB: 4096,
     cacheMaxAgeMins: 43200
   };
+  window.EJS_ready = () => {
+    const emu = window.EJS_emulator;
+    if (emu && isTouchDevice) {
+      emu.touch = true;
+      if (emu.frontend && typeof emu.frontend.setTouchActive === "function") {
+        emu.frontend.setTouchActive();
+      }
+    }
+    if (fullscreenButton) fullscreenButton.hidden = false;
+    if (touchControlsButton) touchControlsButton.hidden = false;
+  };
+  window.EJS_onGameStart = () => {
+    const emu = window.EJS_emulator;
+    if (emu && isTouchDevice) {
+      emu.touch = true;
+      virtualGamepadVisible = true;
+      if (emu.frontend && typeof emu.frontend.showVirtualGamepad === "function") {
+        emu.frontend.showVirtualGamepad();
+      }
+    }
+    if (fullscreenButton) fullscreenButton.hidden = false;
+    if (touchControlsButton) touchControlsButton.hidden = false;
+  };
 
   const loader = document.createElement("script");
   loader.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
 
   loader.onload = () => {
-    setStatus(`Playing ${name || "game"} (${coreMap[system].toUpperCase()}). Have fun!`, "success");
+    setStatus(
+      isTouchDevice
+        ? `Ready! Tap Play Now inside the screen to launch ${name || "game"} with touch controls.`
+        : `Playing ${name || "game"} (${coreMap[system].toUpperCase()}). Have fun!`,
+      "success"
+    );
   };
 
   loader.onerror = () => {
@@ -200,7 +240,37 @@ function launchEmulator({ rom, system, name, biosUrl = "" }) {
   document.body.appendChild(loader);
   if (loadFileButton) loadFileButton.disabled = true;
   if (loadUrlButton) loadUrlButton.textContent = "Switch URL";
+  if (fullscreenButton) fullscreenButton.hidden = false;
+  if (touchControlsButton && isTouchDevice) touchControlsButton.hidden = false;
   setStatus(`Loading ${name || "ROM"}...`);
+}
+
+if (fullscreenButton) {
+  fullscreenButton.addEventListener("click", () => {
+    const emu = window.EJS_emulator;
+    if (emu && typeof emu.toggleFullscreen === "function") {
+      emu.toggleFullscreen(true);
+      return;
+    }
+    const shell = document.querySelector(".player-shell") || gameContainer;
+    if (shell && typeof shell.requestFullscreen === "function") {
+      shell.requestFullscreen().catch(() => {});
+    }
+  });
+}
+
+if (touchControlsButton) {
+  touchControlsButton.addEventListener("click", () => {
+    const emu = window.EJS_emulator;
+    if (!emu || !emu.frontend) return;
+    virtualGamepadVisible = !virtualGamepadVisible;
+    emu.touch = virtualGamepadVisible;
+    if (typeof emu.frontend.toggleVirtualGamepad === "function") {
+      emu.frontend.toggleVirtualGamepad(virtualGamepadVisible);
+    } else if (virtualGamepadVisible && typeof emu.frontend.showVirtualGamepad === "function") {
+      emu.frontend.showVirtualGamepad();
+    }
+  });
 }
 
 loadUrlButton.addEventListener("click", () => {
